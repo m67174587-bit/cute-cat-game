@@ -1,0 +1,99 @@
+:root {
+  --card: #ffffff;
+  --text: #5c4168;
+  --shadow: 0 10px 30px rgba(158, 116, 145, 0.15);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 20% 20%, #ffe3f3, #ffeef8 40%, #f8e7ff 100%);
+  color: var(--text);
+  transition: background 0.8s ease, color 0.8s ease;
+}
+
+.game {
+  width: min(760px, 94vw);
+  padding: 2rem;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border: 4px solid #ffd0ea;
+}
+
+h1 { margin-top: 0; font-size: clamp(1.9rem, 3.3vw, 2.5rem); }
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+  gap: 0.6rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.action-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 0.9rem;
+  font-size: 1.05rem;
+  background: linear-gradient(180deg, #ff96c9, #ff6fb5);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(255, 111, 181, 0.35);
+}
+
+.action-btn:hover { transform: translateY(-1px); }
+.action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.goal {
+  background: #ffe6f3;
+  border-left: 4px solid #ff7cbc;
+  padding: 0.7rem;
+  border-radius: 8px;
+}
+
+.cat-log {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.cat-log li {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px dashed #ecc6df;
+}
+
+.footer-actions { margin-top: 1rem; }
+.secondary {
+  border: 1px solid #d488b7;
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+}
+
+body.cursed {
+  background: radial-gradient(circle at 75% 30%, #301028, #140b18 45%, #08060b 100%);
+  color: #cfb7df;
+}
+body.cursed .game { border-color: #3a1b39; background: #180f1f; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65); }
+body.cursed .goal { background: #241228; border-left-color: #89295f; }
+body.cursed .secondary { background: #241228; color: #dfcbe7; border-color: #573258; }
+body.cursed .action-btn { background: linear-gradient(180deg, #5f1f57, #380f35); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); }
+
+body.glitch .game { transform: translateX(1px) rotate(-0.1deg); filter: contrast(1.15) hue-rotate(20deg); }
+
+@media (max-width: 640px) {
+  .actions { grid-template-columns: 1fr; }
+}
