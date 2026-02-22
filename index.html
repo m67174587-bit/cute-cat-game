@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Purradise Garden</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game" id="game">
+      <h1 id="title">Purradise Garden</h1>
+      <p id="subtitle">Raise your rescued cats through 20 nights.</p>
+
+      <section class="hud">
+        <div>Night: <strong id="rounds">1</strong>/20</div>
+        <div>Cats: <strong id="score">1</strong></div>
+        <div>Trust: <strong id="trust">60%</strong></div>
+        <div>Corruption: <strong id="corruption">0%</strong></div>
+      </section>
+
+      <section class="actions" aria-label="Game actions">
+        <button id="petBtn" class="action-btn">🐱 Pet</button>
+        <button id="feedBtn" class="action-btn">🍣 Feed</button>
+        <button id="restBtn" class="action-btn">🛏️ Rest</button>
+      </section>
+
+      <p id="goal" class="goal">Goal: Keep trust high and survive all 20 nights.</p>
+      <p id="message" aria-live="polite">Mochi rubs against your hand and purrs.</p>
+      <ul id="catLog" class="cat-log"></ul>
+
+      <section class="footer-actions">
+        <button id="restartBtn" class="secondary" hidden>↺ Play Again</button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
